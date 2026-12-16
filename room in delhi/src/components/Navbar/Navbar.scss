@@ -1,0 +1,261 @@
+.user-menu-header {
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+
+  strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 26px);
+    height: 72px;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    background: none;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  &__logo-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    box-shadow: 0 8px 18px rgba(201, 162, 39, 0.32);
+  }
+
+  &__logo-text { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); font-style: normal;
+    em { font-style: normal; color: var(--brand); }
+  }
+
+  &__links {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+    gap: 2px;
+
+    button {
+      border: 0;
+      background: none;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+
+      &:hover { color: var(--ink); background: var(--surface); }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  &__city {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 5px 14px 5px 10px;
+    background: var(--surface);
+    flex-shrink: 0;
+    transition: border-color 0.2s ease;
+
+    &:hover { border-color: var(--brand); }
+  }
+
+  &__pin { width: 16px; color: var(--brand-deep); }
+
+  &__select .MuiSelect-select {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 22px 2px 4px !important;
+  }
+
+  &__login {
+    border-radius: 100px !important;
+    padding: 8px 20px !important;
+    font-size: 13px !important;
+    box-shadow: 0 10px 22px rgba(201, 162, 39, 0.25) !important;
+  }
+
+  &__notifications {
+    width: 40px;
+    height: 40px;
+    color: var(--ink) !important;
+    border: 1px solid var(--line) !important;
+    background: #ffffff !important;
+    flex-shrink: 0;
+
+    &:hover {
+      border-color: var(--brand) !important;
+      background: var(--brand-soft) !important;
+    }
+  }
+
+  &__vendor {
+    width: 40px;
+    height: 40px;
+    color: var(--brand-deep) !important;
+    border: 1px solid var(--line) !important;
+    background: #ffffff !important;
+    flex-shrink: 0;
+
+    &:hover {
+      border-color: var(--brand) !important;
+      background: var(--brand-soft) !important;
+    }
+  }
+
+  &__user {
+    position: relative;
+    flex-shrink: 0;
+
+    &-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px 4px 5px;
+      border-radius: 100px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: var(--brand);
+        background: #ffffff;
+      }
+    }
+
+    &-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    &-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+  }
+
+  &__burger { display: none !important; }
+
+  &__drawer {
+    width: 300px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+
+    .drawer-user-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 14px;
+
+      .drawer-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+
+      strong {
+        display: block;
+        font-size: 13.5px;
+        color: var(--ink);
+      }
+
+      small {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+      }
+    }
+
+    &-link {
+      border: 0;
+      background: none;
+      text-align: left;
+      padding: 13px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+
+      &:hover { background: var(--surface); color: var(--brand-deep); }
+    }
+
+    .MuiButton-root { margin-top: 6px; border-radius: 100px; padding: 11px; font-weight: 700; }
+  }
+}
+
+@media (max-width: 1024px) {
+  .navbar__links { display: none; }
+}
+
+@media (max-width: 640px) {
+  .navbar__inner { height: 64px; gap: 12px; }
+  .navbar__city, .navbar__login { display: none; }
+  .navbar__user-name { display: none; }
+  .navbar__burger { display: inline-flex !important; }
+}

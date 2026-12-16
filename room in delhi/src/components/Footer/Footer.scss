@@ -1,0 +1,102 @@
+.footer {
+  background: #0c1218;
+  color: #aeb9c4;
+  padding-top: 72px;
+
+  &__top {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.8fr 0.9fr 1.3fr;
+    gap: 40px;
+    padding-bottom: 54px;
+  }
+
+  &__logo { display: inline-flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; }
+
+  &__logo-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+  }
+
+  &__logo-text { color: #fff; font-size: 20px; font-weight: 800; letter-spacing: -0.03em;
+    em { font-style: normal; color: #c9a227; }
+  }
+
+  &__brand p { font-size: 13px; line-height: 1.75; margin: 18px 0 22px; max-width: 280px; }
+
+  &__socials { display: flex; gap: 4px;
+
+    .MuiIconButton-root {
+      color: #aeb9c4;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+
+      &:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    }
+  }
+
+  &__col {
+    h4 { margin: 4px 0 18px; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    button {
+      display: block;
+      border: 0;
+      background: none;
+      padding: 6px 0;
+      color: #aeb9c4;
+      font-size: 13px;
+      text-align: left;
+      transition: color 0.2s ease, transform 0.2s ease;
+
+      &:hover { color: #c9a227; transform: translateX(3px); }
+    }
+  }
+
+  &__news {
+    p { font-size: 12.5px; line-height: 1.7; margin: 0 0 16px; }
+
+    &-row { display: flex; gap: 8px;
+
+      .MuiOutlinedInput-root {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        color: #fff;
+        font-size: 13px;
+
+        .MuiOutlinedInput-notchedOutline { border-color: rgba(255, 255, 255, 0.14); }
+        &:hover .MuiOutlinedInput-notchedOutline { border-color: rgba(255, 255, 255, 0.3); }
+      }
+
+      .MuiButton-root { border-radius: 12px; min-width: 44px; }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 12px;
+  }
+
+  &__locale { display: inline-flex; align-items: center; gap: 8px; font-weight: 600;
+    svg { width: 15px; }
+  }
+}
+
+@media (max-width: 1024px) {
+  .footer__top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .footer__top { grid-template-columns: 1fr; gap: 34px; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+}

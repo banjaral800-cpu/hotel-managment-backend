@@ -1,0 +1,371 @@
+.fleet {
+  &__trans-select .MuiOutlinedInput-notchedOutline { border-color: var(--line); }
+  &__trans-select .MuiSelect-select { font-size: 13px; font-weight: 700; }
+
+  &__filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+
+  &__chip {
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 9px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.22s ease;
+
+    &:hover { border-color: var(--brand); color: var(--brand-deep); }
+
+    &.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  &__empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+  &__loader-container {
+    background: #ffffff;
+    border: 1px dashed rgba(201, 162, 39, 0.3);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    margin: 10px 0 24px;
+    padding: 20px;
+  }
+
+  &__more { display: flex; justify-content: center; margin-top: 44px;
+
+    .MuiButton-root {
+      border-radius: 100px;
+      padding: 11px 26px;
+      font-weight: 700;
+      border-color: var(--line);
+      color: var(--ink);
+
+      &:hover { border-color: var(--brand); color: var(--brand-deep); }
+    }
+  }
+}
+
+.car-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+
+  &__media {
+    position: relative;
+    height: 232px;
+    overflow: hidden;
+    background: #0e151b;
+    user-select: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 80px;
+      background: linear-gradient(0deg, rgba(8, 13, 18, 0.8) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+  }
+
+  /* 3D Perspective Stage */
+  .car-rotator-stage {
+    position: absolute;
+    inset: 0;
+    perspective: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .car-rotator-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+  }
+
+  &__tag {
+    position: absolute !important;
+    top: 10px;
+    left: 10px;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(8px);
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em;
+    color: var(--ink) !important;
+  }
+
+  &__rating {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-radius: 100px;
+    padding: 4px 9px;
+  }
+
+  /* Top 360 Spin Toggle Badge */
+  .car-rotator-top-badge {
+    position: absolute;
+    top: 42px;
+    left: 10px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .rotator-spin-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(14, 21, 27, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 100px;
+    padding: 3px 9px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    svg {
+      font-size: 13px;
+    }
+
+    &:hover {
+      background: rgba(14, 21, 27, 0.92);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    &.is-spinning {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .icon-spin {
+      animation: spin360 1.2s linear infinite;
+    }
+  }
+
+  .rotator-angle-text {
+    background: rgba(14, 21, 27, 0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 100px;
+    padding: 3px 8px;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #e2e8f0;
+    letter-spacing: 0.02em;
+  }
+
+  /* Left / Right Rotate Arrow Buttons */
+  .rotator-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(14, 21, 27, 0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    svg {
+      font-size: 20px;
+    }
+
+    &--left {
+      left: 8px;
+    }
+
+    &--right {
+      right: 8px;
+    }
+
+    &:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      transform: translateY(-50%) scale(1.1);
+    }
+  }
+
+  /* Four Sides Bottom Segment Pills */
+  .car-rotator-pills {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .rotator-side-pill {
+    background: rgba(14, 21, 27, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 3px 2px;
+    color: #cbd5e1;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    transition: all 0.2s ease;
+
+    .pill-deg {
+      font-size: 8px;
+      font-weight: 800;
+      color: #94a3b8;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-name {
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    &:hover {
+      background: rgba(14, 21, 27, 0.95);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    &.is-active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(201, 162, 39, 0.45);
+
+      .pill-deg {
+        color: #ffffff;
+      }
+    }
+  }
+
+  &__body { padding: 18px 20px 20px; }
+
+  &__title { display: flex; flex-direction: column; gap: 2px;
+    h3 { margin: 0; font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; }
+    small { color: var(--muted); font-size: 11.5px; font-weight: 600; }
+  }
+
+  &__meta { display: flex; flex-wrap: wrap; gap: 14px; margin: 15px 0 2px;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+
+      svg { width: 15px; color: var(--brand-deep); }
+    }
+  }
+
+  &__delivery {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 16px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    font-size: 11px;
+    font-weight: 800;
+
+    svg { width: 14px; }
+  }
+
+  &__price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 15px;
+    border-top: 1px dashed var(--line);
+
+    p { margin: 0; display: flex; align-items: baseline; gap: 6px;
+      strong { font-size: 20px; font-weight: 800; }
+      small { color: var(--muted); font-weight: 600; }
+      s { color: #9aa5b0; font-size: 12px; }
+    }
+
+    &__cta-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .car-card__avail-btn {
+      border-radius: 100px !important;
+      padding: 6px 11px !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      border-color: var(--line) !important;
+      color: var(--brand-deep) !important;
+      background: var(--surface) !important;
+      white-space: nowrap;
+
+      &:hover {
+        border-color: var(--brand) !important;
+        background: var(--brand-soft) !important;
+      }
+    }
+
+    .car-card__book-btn {
+      border-radius: 100px !important;
+      padding: 6px 14px !important;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+      white-space: nowrap;
+
+      &:hover {
+        box-shadow: 0 8px 20px rgba(201, 162, 39, 0.28) !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .fleet__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .fleet__grid { grid-template-columns: 1fr; }
+  .car-card__media { height: 230px; }
+  .fleet__trans { width: 100%; .MuiFormControl-root { width: 100%; } }
+}

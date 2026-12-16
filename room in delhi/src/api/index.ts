@@ -1,0 +1,12 @@
+export { default as api } from "./axios";
+export * from "./axios";
+export * from "./authApi";
+export * from "./cityApi";
+export * from "./locationApi";
+export * from "./roomApi";
+export * from "./hotelApi";
+export * from "./vendorApi";
+export * from "./bookingApi";
+export * from "./adminApi";
+export * from "./couponApi";
+export * from "./paymentApi";

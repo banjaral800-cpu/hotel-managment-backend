@@ -1,0 +1,1214 @@
+.razorpay-dialog {
+  .MuiPaper-root {
+    border-radius: 20px !important;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 32px 80px rgba(12, 35, 64, 0.35);
+    max-height: 92vh;
+  }
+
+  &__content {
+    padding: 0 !important;
+    position: relative;
+    color: #0c2340;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+}
+
+.razorpay-close-btn {
+  position: absolute !important;
+  top: 14px;
+  right: 14px;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.28) !important;
+    transform: rotate(90deg);
+  }
+}
+
+.razorpay-logo-wrapper {
+  display: inline-flex;
+  align-items: center;
+
+  svg {
+    display: block;
+  }
+}
+
+/* ==========================================================================
+   RAZORPAY HEADER (Official Midnight Navy Theme)
+   ========================================================================== */
+.rzp-header {
+  background: linear-gradient(135deg, #0c2340 0%, #081a30 100%);
+  color: #ffffff;
+  padding: 22px 26px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .rzp-merchant-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #3395ff;
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 14px rgba(51, 149, 255, 0.4);
+
+    svg {
+      font-size: 24px;
+    }
+  }
+
+  .rzp-merchant-info {
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .rzp-merchant-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rzp-verified-ico {
+      color: #38bdf8;
+      font-size: 14px;
+    }
+
+    .rzp-order-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 11px;
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+
+      .copy-order-btn {
+        background: none;
+        border: none;
+        color: #94a3b8;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+
+        &:hover {
+          color: #ffffff;
+        }
+      }
+    }
+  }
+
+  &__right {
+    text-align: right;
+
+    .rzp-amount-badge {
+      small {
+        display: block;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #94a3b8;
+        font-weight: 700;
+      }
+
+      strong {
+        display: block;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+    }
+
+    .rzp-breakdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 100px;
+      color: #e2e8f0;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: all 0.2s;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+/* Breakdown Tray */
+.rzp-breakdown-tray {
+  background: #081a30;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+
+  .rzp-breakdown-inner {
+    padding: 14px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .tray-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #94a3b8;
+
+    strong {
+      color: #e2e8f0;
+    }
+
+    &.is-disc {
+      color: #e2be4d;
+      strong {
+        color: #e2be4d;
+      }
+    }
+
+    &.is-total {
+      padding-top: 8px;
+      margin-top: 2px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13.5px;
+
+      strong {
+        color: #38bdf8;
+      }
+    }
+  }
+}
+
+/* User Contact Bar */
+.rzp-contact-bar {
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 600;
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    svg {
+      font-size: 15px;
+      color: #64748b;
+    }
+  }
+
+  .contact-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #cbd5e1;
+  }
+
+  .rzp-trusted-tag {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0369a1;
+
+    svg {
+      font-size: 14px;
+      color: #0284c7;
+    }
+  }
+}
+
+/* ==========================================================================
+   RAZORPAY BODY: Left Navigation + Right Pane
+   ========================================================================== */
+.rzp-body {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 400px;
+}
+
+/* Left Navigation */
+.rzp-nav {
+  background: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 4px;
+}
+
+.rzp-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #ffffff;
+    border-color: #e2e8f0;
+  }
+
+  &.is-active {
+    background: #ffffff;
+    border-color: #3395ff;
+    box-shadow: 0 4px 14px rgba(51, 149, 255, 0.12);
+
+    .rzp-nav-icon {
+      background: #3395ff;
+      color: #ffffff;
+    }
+
+    .rzp-nav-text strong {
+      color: #0c2340;
+    }
+  }
+
+  .rzp-nav-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #e2e8f0;
+    color: #475569;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+
+    svg {
+      font-size: 17px;
+    }
+  }
+
+  .rzp-nav-text {
+    strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    small {
+      display: block;
+      font-size: 10px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px;
+    }
+  }
+
+  .rzp-chip-popular {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    background: #0284c7;
+    color: #ffffff;
+    padding: 1px 6px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Right Content Pane */
+.rzp-pane {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.rzp-section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+/* UPI Subtabs */
+.upi-subtabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+
+  .upi-subtab {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 100px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+
+    &.is-active {
+      background: #0c2340;
+      border-color: #0c2340;
+      color: #ffffff;
+    }
+  }
+}
+
+/* UPI Apps Grid */
+.apps-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.upi-app-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+
+  .app-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  strong {
+    display: block;
+    font-size: 13px;
+    color: #0f172a;
+  }
+
+  small {
+    display: block;
+    font-size: 10.5px;
+    color: #64748b;
+  }
+
+  .check-mark {
+    margin-left: auto;
+    color: #3395ff;
+  }
+
+  &:hover {
+    border-color: #3395ff;
+    background: #f0f7ff;
+  }
+
+  &.is-selected {
+    border-color: #3395ff;
+    background: #f0f7ff;
+  }
+}
+
+/* UPI QR Code Box */
+.upi-qr-box {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+
+  .qr-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+
+    .qr-timer {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ea580c;
+    }
+  }
+
+  .qr-instructions {
+    strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: #0c2340;
+    }
+
+    p {
+      margin: 0;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+  }
+}
+
+/* UPI VPA */
+.upi-vpa-view {
+  margin-bottom: 20px;
+
+  .vpa-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .MuiOutlinedInput-root {
+      border-radius: 10px;
+      font-size: 13px;
+      background: #f8fafc;
+    }
+  }
+
+  .vpa-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #059669;
+    white-space: nowrap;
+    background: #ecfdf5;
+    padding: 6px 12px;
+    border-radius: 100px;
+
+    svg {
+      font-size: 15px;
+    }
+  }
+
+  .vpa-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #64748b;
+  }
+}
+
+/* Card View */
+.rzp-card-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  .card-input-block {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-row-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .MuiOutlinedInput-root {
+    border-radius: 10px;
+    font-size: 13px;
+    background: #f8fafc;
+  }
+
+  .card-brands-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+
+    .brand-chip {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #64748b;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+  }
+
+  .card-save-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #475569;
+    cursor: pointer;
+    margin-top: 4px;
+
+    input {
+      accent-color: #3395ff;
+      width: 15px;
+      height: 15px;
+    }
+  }
+}
+
+/* Popular Banks Grid */
+.popular-banks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.bank-tile {
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+
+  .bank-tile-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .bank-tile-name {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &:hover {
+    border-color: #3395ff;
+    background: #f0f7ff;
+  }
+
+  &.is-selected {
+    border-color: #3395ff;
+    background: #f0f7ff;
+  }
+}
+
+/* Wallet View */
+.rzp-wallet-view {
+  margin-bottom: 20px;
+
+  .MuiRadioGroup-root {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .MuiFormControlLabel-root {
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }
+
+    .MuiTypography-root {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+  }
+}
+
+/* Action Box & Signature Razorpay Pay Button */
+.rzp-action-box {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed #e2e8f0;
+
+  .rzp-pay-btn {
+    background: #3395ff !important;
+    color: #ffffff !important;
+    border-radius: 100px !important;
+    padding: 13px 20px !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em;
+    box-shadow: 0 10px 24px rgba(51, 149, 255, 0.4) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #257fe0 !important;
+      box-shadow: 0 14px 30px rgba(51, 149, 255, 0.5) !important;
+    }
+  }
+
+  .rzp-compliance-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 10px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #64748b;
+
+    svg {
+      font-size: 13px;
+      color: #059669;
+    }
+  }
+}
+
+/* Razorpay Modal Footer */
+.rzp-footer {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  padding: 12px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .rzp-footer-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    span {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+    }
+  }
+
+  .rzp-footer-links {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 600;
+
+    span {
+      cursor: pointer;
+      &:hover {
+        color: #3395ff;
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   STAGE 2: RAZORPAY 3D-SECURE OTP
+   ========================================================================== */
+.razorpay-otp-frame {
+  padding: 32px 36px 36px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .otp-topbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+
+    .otp-security-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+  }
+
+  .otp-content {
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .otp-badge-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 20px;
+    background: #e0f2fe;
+    color: #0284c7;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+
+    svg {
+      font-size: 30px;
+    }
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0 0 24px;
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.55;
+  }
+
+  .otp-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .otp-input-field {
+    .MuiOutlinedInput-root {
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+  }
+
+  .otp-resend-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748b;
+
+    .resend-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #3395ff;
+      cursor: pointer;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .rzp-pay-btn {
+    background: #3395ff !important;
+    border-radius: 100px !important;
+    padding: 12px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+  }
+}
+
+/* ==========================================================================
+   STAGE 3: RAZORPAY PROCESSING LOADER
+   ========================================================================== */
+.razorpay-processing-frame {
+  padding: 64px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .rzp-proc-logo {
+    margin-bottom: 24px;
+  }
+
+  .rzp-spinner-wrapper {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 20px;
+
+    .rzp-spinner-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid #e2e8f0;
+      border-top-color: #3395ff;
+      animation: rzpSpin 0.85s linear infinite;
+    }
+
+    .rzp-spinner-center {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #3395ff;
+
+      svg {
+        font-size: 24px;
+      }
+    }
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .rzp-proc-warning {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+  }
+
+  .rzp-steps-progress {
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    max-width: 340px;
+
+    .proc-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      transition: all 0.3s;
+
+      .proc-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #cbd5e1;
+      }
+
+      &.is-done {
+        color: #0c2340;
+        font-weight: 700;
+
+        .proc-dot {
+          background: #3395ff;
+          box-shadow: 0 0 0 3px rgba(51, 149, 255, 0.25);
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   STAGE 4: RAZORPAY SUCCESS & RECEIPT SLIP
+   ========================================================================== */
+.razorpay-success-frame {
+  padding: 40px 32px 36px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .success-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    .verified-settle-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 3px 9px;
+      border-radius: 100px;
+    }
+  }
+
+  .success-icon-orbit {
+    margin-bottom: 12px;
+
+    .big-check {
+      font-size: 64px !important;
+      color: #10b981;
+      filter: drop-shadow(0 8px 20px rgba(16, 185, 129, 0.4));
+    }
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .success-lead {
+    margin: 0 0 24px;
+    font-size: 13.5px;
+    color: #64748b;
+    max-width: 440px;
+    line-height: 1.6;
+  }
+}
+
+.rzp-receipt-card {
+  width: 100%;
+  max-width: 460px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+
+  .slip-top {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 16px 20px;
+    text-align: left;
+
+    small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+    }
+
+    .slip-code {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #0c2340;
+    }
+
+    .slip-bold {
+      font-size: 14px;
+      color: #0c2340;
+    }
+
+    .slip-amount {
+      font-size: 15px;
+      color: #059669;
+    }
+  }
+
+  .slip-perforation {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 18px;
+
+    .perf-line {
+      flex: 1;
+      border-top: 1.5px dashed #cbd5e1;
+      margin: 0 16px;
+    }
+
+    .perf-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 1px;
+
+      &.left {
+        left: -8px;
+      }
+      &.right {
+        right: -8px;
+      }
+    }
+  }
+
+  .slip-trip-details {
+    padding: 16px 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .slip-car-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    img {
+      width: 54px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    h4 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    small {
+      color: #64748b;
+      font-size: 11px;
+    }
+  }
+
+  .slip-dates-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 14px;
+
+    small {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    strong {
+      font-size: 12px;
+    }
+  }
+}
+
+.success-action-buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 460px;
+
+  .download-invoice-btn {
+    flex: 1.2;
+    border-radius: 100px !important;
+    padding: 11px !important;
+    font-weight: 800 !important;
+    background: #0c2340 !important;
+    color: #ffffff !important;
+
+    &:hover {
+      background: #061526 !important;
+    }
+  }
+
+  .done-btn {
+    flex: 1;
+    border-radius: 100px !important;
+    padding: 11px !important;
+    font-weight: 800 !important;
+    border-color: #cbd5e1 !important;
+    color: #0c2340 !important;
+
+    &:hover {
+      border-color: #3395ff !important;
+      color: #3395ff !important;
+    }
+  }
+}
+
+@keyframes rzpSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 800px) {
+  .rzp-body {
+    grid-template-columns: 1fr;
+  }
+
+  .rzp-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .rzp-nav-item {
+    padding: 8px 12px;
+  }
+
+  .popular-banks-grid,
+  .apps-list {
+    grid-template-columns: 1fr;
+  }
+
+  .upi-qr-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,61 @@
+.offers { padding-bottom: 20px;
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  &__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    padding: 30px 28px 26px;
+    color: #fff;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+
+    h3 { margin: 0 0 8px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    p { margin: 0 0 26px; font-size: 13px; opacity: 0.82; line-height: 1.6; }
+
+    &--green { background: linear-gradient(140deg, #04523a, #c9a227 60%, #2cc98c); }
+    &--amber { background: linear-gradient(140deg, #7a4a02, #d98f06 60%, #f8b731); }
+    &--ink   { background: linear-gradient(140deg, #0f1620, #22313f 60%, #37506a); }
+  }
+
+  &__card-watermark {
+    position: absolute;
+    right: -18px;
+    top: -18px;
+    width: 130px !important;
+    height: 130px !important;
+    opacity: 0.14;
+    transform: rotate(-18deg);
+  }
+
+  &__coupon {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1.5px dashed rgba(255, 255, 255, 0.45);
+    border-radius: 12px;
+    padding: 8px 8px 8px 16px;
+    background: rgba(255, 255, 255, 0.1);
+
+    code { font-family: var(--font); font-size: 14px; font-weight: 800; letter-spacing: 0.14em; }
+
+    .MuiIconButton-root { color: #fff; background: rgba(255, 255, 255, 0.16); border-radius: 9px; width: 32px; height: 32px;
+      &:hover { background: rgba(255, 255, 255, 0.3); }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .offers__row { grid-template-columns: 1fr; max-width: 560px; }
+}
+
+@media (max-width: 640px) {
+  .offers { padding-bottom: 4px; }
+}

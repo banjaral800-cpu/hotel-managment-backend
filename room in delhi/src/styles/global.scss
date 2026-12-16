@@ -1,0 +1,119 @@
+// ─── Design tokens (RoomsInDelhi Premium Hospitality Theme) ───────
+:root {
+  // Warm ivory & sand surfaces
+  --bg: #fbfaf6;
+  --surface: #f4f1e8;
+  --surface-deep: #ece7da;
+  --line: #e3dcc9;
+
+  // Deep navy ink & muted
+  --ink: #14212f;
+  --muted: #6f7a88;
+
+  // Classic gold brand (premium hotel accent)
+  --brand: #c9a227;
+  --brand-deep: #9c7a1a;
+  --brand-ink: #3a2e0d;
+  --brand-soft: #f8f1dc;
+
+  // Gold scale
+  --gold: #d4af37;
+  --gold-deep: #b8860b;
+  --gold-soft: #f8f1df;
+
+  // Navy scale
+  --navy: #14212f;
+  --navy-2: #1d3049;
+  --navy-soft: #e8edf3;
+
+  --r-lg: 22px;
+  --r-md: 14px;
+  --shadow: 0 22px 55px rgba(20, 33, 47, 0.09);
+  --shadow-sm: 0 8px 24px rgba(20, 33, 47, 0.06);
+  --font: "Plus Jakarta Sans", Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+// ─── Reset ───────────────────────────────────────────────────────
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+::selection { background: var(--brand); color: var(--brand-ink); }
+
+// ─── Shared layout helpers ───────────────────────────────────────
+.container { width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
+.section { padding: 92px 0; }
+.section--surface { background: var(--surface); }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 44px;
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  p { margin: 0; color: var(--muted); font-size: 15px; max-width: 520px; }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+
+  &::before { content: ""; width: 22px; height: 2px; background: var(--gold); border-radius: 2px; }
+}
+
+.rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+
+  svg { width: 14px; height: 14px; color: var(--gold); }
+}
+
+/* Global 360 Spin Keyframes */
+@keyframes spin360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 640px) {
+  .container { width: calc(100% - 28px); }
+  .section { padding: 72px 0; }
+  .section-head { flex-direction: column; align-items: flex-start; margin-bottom: 32px; }
+}
